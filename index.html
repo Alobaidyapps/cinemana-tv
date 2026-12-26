@@ -105,12 +105,17 @@ const get = document.querySelector('.get'), label = get.querySelector('span'), s
 const say = text => { label.textContent = text; status.textContent = text }
 const names = navigator.userAgentData ? navigator.userAgentData.brands.map(b => b.brand).join() : ''
 const full = /Windows|Macintosh|iPhone|iPad|Firefox/.test(navigator.userAgent) || /Google Chrome|Edge|Samsung|Opera|Brave/.test(names)
+// GitHub counts how often this small file is asked for. Nothing about the person is sent.
+const count = () => window.fetch && fetch('https://github.com/Alobaidyapps/cinemana-tv/releases/download/v1.0/page-downloads.txt', { mode: 'no-cors', cache: 'no-store', credentials: 'omit', keepalive: true }).catch(() => {})
 let plain = !full || !window.fetch || !window.ReadableStream || !window.AbortController
 
 get.addEventListener('click', async e => {
   if (get.classList.contains('busy')) return e.preventDefault()
   get.classList.remove('ok')
-  if (plain) return say('بدأ التحميل') // the browser does it alone, as with any link
+  if (plain) { // the browser does it alone, as with any link
+    count()
+    return say('بدأ التحميل')
+  }
   e.preventDefault()
   get.classList.add('busy')
   get.style.setProperty('--done', 0)
@@ -123,6 +128,7 @@ get.addEventListener('click', async e => {
     const shown = new Promise(r => setTimeout(r, 800))
     const answer = await fetch(get.href, { signal: stop.signal })
     if (answer.status === 204) { // a download manager on the computer took the file over
+      count()
       say('بدأ التحميل')
     } else {
       if (!answer.ok) throw 0
@@ -146,6 +152,7 @@ get.addEventListener('click', async e => {
       save.href = URL.createObjectURL(new Blob(parts, { type: 'application/vnd.android.package-archive' }))
       save.download = 'CinemanaTV.apk'
       save.click()
+      count()
       setTimeout(() => URL.revokeObjectURL(save.href), 60000)
       get.classList.add('ok')
       say('تم التحميل')
