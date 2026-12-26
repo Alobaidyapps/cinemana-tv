@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل Cinemana TV</title>
+<meta name="description" content="تطبيق غير رسمي لمشاهدة أفلام سينمانا ومسلسلاتها على Google TV و Android TV.">
+<meta name="theme-color" content="#050B12">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="plex_bold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Plex;src:url(plex_regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(plex_bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#050B12;--line:#2A3A4B;--snow:#F2F5F7;--muted:#A9B6C3;--gold:#F5C451;--on-gold:#2B1D02;--on-gold-soft:#5A3E08;--red:#C4141E;--stub:250px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--snow);font:400 1.0625rem/1.75 Plex,Tahoma,sans-serif;min-height:100vh}
+main,footer{width:min(100% - 2.5rem,940px);margin-inline:auto}
+main{padding-top:clamp(1.5rem,7vh,5rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--snow);outline-offset:4px;border-radius:6px}
+
+.ticket{display:grid;grid-template-columns:1fr var(--stub);color:var(--on-gold);border-radius:20px;
+ background:linear-gradient(250deg,#E3A52C,#F5C451 45%,#FCDD8A);
+ -webkit-mask:radial-gradient(circle at var(--stub) 0,#0000 15px,#000 16px),radial-gradient(circle at var(--stub) 100%,#0000 15px,#000 16px);
+ -webkit-mask-composite:source-in;
+ mask:radial-gradient(circle at var(--stub) 0,#0000 15px,#000 16px) intersect,radial-gradient(circle at var(--stub) 100%,#0000 15px,#000 16px)}
+.seat{padding:clamp(1.75rem,5vw,3.25rem)}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.25rem;line-height:1}
+.brand svg{width:44px;height:auto}
+h1{font-size:clamp(2rem,5.4vw,3.1rem);line-height:1.35;margin-top:1.4rem;text-wrap:balance}
+.lead{color:var(--on-gold-soft);margin-top:.5rem;max-width:32em}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;margin-top:2rem;padding:.95rem 2.25rem;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:1.3rem;text-decoration:none;transition:background .15s}
+.get:hover{background:#A50F18}
+.get:active{background:#8A0B13}
+.get:focus-visible{outline-color:var(--on-gold);border-radius:12px}
+.stub{border-inline-start:2px dashed #2b1d0266;margin-block:26px;padding:0 2rem;display:flex;flex-direction:column;justify-content:center;gap:1.1rem}
+.stub dt{color:var(--on-gold-soft);font-size:.95rem;line-height:1.4}
+.stub dd{font-weight:700;font-size:1.2rem;line-height:1.5}
+
+h2{font-size:1.5rem;margin-top:3.5rem}
+ol{list-style:none;padding:0;margin-top:1.25rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.25rem;counter-reset:s}
+li{counter-increment:s;border-top:1px solid var(--line);padding-top:1.1rem}
+li::before{content:counter(s);color:var(--gold);font-weight:700;font-size:1.6rem;line-height:1.3;display:block}
+h3{font-size:1.15rem}
+li p,.note{color:var(--muted)}
+.note{margin-top:2.25rem;max-width:44em}
+.note b{color:var(--snow)}
+
+footer{margin-top:3.5rem;padding-block:1.5rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;justify-content:space-between}
+footer a{color:var(--snow);display:inline-block;padding-block:.4rem;text-underline-offset:5px}
+footer p{padding-block:.4rem}
+
+@media (max-width:720px){
+ .ticket{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+ .get{width:100%}
+ .stub{border-inline-start:0;border-top:2px dashed #2b1d0266;margin:0 1.75rem;padding:1.25rem 0 1.5rem;flex-direction:row;justify-content:space-between;gap:.75rem}
+ .stub dd{white-space:nowrap}.stub dt{font-size:.875rem}.stub dd{font-size:1.05rem}
+ ol{grid-template-columns:1fr;gap:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <section class="ticket">
+  <div class="seat">
+   <p class="brand"><svg viewBox="236 341 844 683" aria-hidden="true"><path fill="#E8261C" d="M1079.64,341.1L912.98,568.44L616.84,568.44c-89.55,0-155.12,55.63-155.12,113.67 0,56.47 62.07,110.66 147.91,113.55l7.21,0.12h462.8L912.98,1023.12L616.84,1023.12C410.43,1023.12 236.08,875.19 236.08,682.11 236.08,491.84 405.42,345.4 607.89,341.2L616.84,341.1Z"/><path fill="#BC1A11" d="M469.41,646.22l0.62,0.09a83.89,83.89 0,0 0,-8.31 35.8c0,56.47 62.07,110.66 147.91,113.55l7.21,0.12h462.8L912.98,1023.12L616.84,1023.12c-112.02,0-214.59,-43.57-284.98,-114.29Z"/><path fill="#93130C" d="M609.63,795.66l7.21,0.12h462.8L912.97,1023.12l-106.78,-0.03L529.76,775.82C552.36,787.33 579.53,794.65 609.63,795.66Z"/></svg><bdi>Cinemana TV</bdi></p>
+   <h1>سينمانا على شاشة تلفزيونك</h1>
+   <p class="lead">أفلام سينمانا ومسلسلاتها بواجهة مصممة لجهاز التحكم. مجاني وبلا إعلانات، ويعمل من دون حساب.</p>
+   <a class="get" href="CinemanaTV.apk" download><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>تحميل التطبيق</a>
+  </div>
+  <dl class="stub">
+   <div><dt>الإصدار</dt><dd>1.0</dd></div>
+   <div><dt>الحجم</dt><dd><bdi>3 MB</bdi></dd></div>
+   <div><dt>يحتاج إلى</dt><dd>أندرويد 7 فأحدث</dd></div>
+  </dl>
+ </section>
+
+ <h2>طريقة التثبيت</h2>
+ <ol>
+  <li><h3>حمّل الملف</h3><p>اضغط زر التحميل من هاتفك أو حاسوبك.</p></li>
+  <li><h3>انقله إلى التلفزيون</h3><p>بذاكرة USB، أو من الحاسوب بتطبيق <bdi>LocalSend</bdi> على الشبكة نفسها.</p></li>
+  <li><h3>افتحه وثبّته</h3><p>افتح الملف من مدير الملفات في التلفزيون. إذا طلب السماح بالتثبيت من هذا المصدر، فوافق وأكمل.</p></li>
+ </ol>
+ <p class="note"><b>تطبيق غير رسمي.</b> طوّره مطور مستقل ولا يتبع شركة شبكتي. المحتوى يأتي من خادم سينمانا مباشرة، لذلك تحتاج إلى إنترنت يصل إلى سينمانا.</p>
+</main>
+<footer>
+ <p dir="ltr">Developer: Hassan Ali Alobaidy</p>
+ <a href="https://t.me/alobaidyapps">قناة التحديثات على تيليغرام: <bdi>@alobaidyapps</bdi></a>
+</footer>
+</body>
+</html>
